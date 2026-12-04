@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 import jwt
 from pwdlib import PasswordHash
 from fastapi import Depends, HTTPException
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -15,6 +15,7 @@ from app.models import User
 password_hash = PasswordHash.recommended()
 
 
+# Password hashing
 def hash_password(password: str) -> str:
     return password_hash.hash(password)
 
@@ -23,6 +24,7 @@ def verify_password(password: str, hashed_password: str) -> bool:
     return password_hash.verify(password, hashed_password)
 
 
+# Create JWT access token
 def create_access_token(user_id: int) -> str:
     expires_at = datetime.now(timezone.utc) + timedelta(
         minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES
@@ -40,6 +42,7 @@ def create_access_token(user_id: int) -> str:
     )
 
 
+# Decode and verify JWT access token
 def decode_access_token(token: str):
     try:
         return jwt.decode(
@@ -51,13 +54,22 @@ def decode_access_token(token: str):
         return None
 
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+# Bearer token authentication
+bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
-    token: str = Depends(oauth2_scheme),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     db: Session = Depends(get_db)
 ):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Not authenticated",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    token = credentials.credentials
     payload = decode_access_token(token)
 
     if not payload or not payload.get("sub"):

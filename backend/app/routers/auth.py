@@ -1,5 +1,8 @@
 
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -19,10 +22,25 @@ router = APIRouter(
 )
 
 
+# Profile/location update fields
+class ProfileUpdate(BaseModel):
+    state: Optional[str] = None
+    district: Optional[str] = None
+    town: Optional[str] = None
+    pin_code: Optional[str] = None
+    search_radius_km: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=500
+    )
+
+
 # Register a new user
 @router.post("/register", response_model=TokenResponse, status_code=201)
-def register_user(data: UserRegister, db: Session = Depends(get_db)):
-
+def register_user(
+    data: UserRegister,
+    db: Session = Depends(get_db)
+):
     if data.account_mode not in ["buying", "selling", "both"]:
         raise HTTPException(
             status_code=400,
@@ -73,8 +91,10 @@ def register_user(data: UserRegister, db: Session = Depends(get_db)):
 
 # Login an existing user
 @router.post("/login", response_model=TokenResponse)
-def login_user(data: UserLogin, db: Session = Depends(get_db)):
-
+def login_user(
+    data: UserLogin,
+    db: Session = Depends(get_db)
+):
     user = db.query(User).filter(
         User.phone == data.phone
     ).first()
@@ -96,12 +116,44 @@ def login_user(data: UserLogin, db: Session = Depends(get_db)):
 
 # Get the currently logged-in user's profile
 @router.get("/me")
-def get_my_profile(current_user: User = Depends(get_current_user)):
-
+def get_my_profile(
+    current_user: User = Depends(get_current_user)
+):
     return {
         "id": current_user.id,
         "name": current_user.name,
         "phone": current_user.phone,
         "email": current_user.email,
-        "account_mode": current_user.account_mode
+        "account_mode": current_user.account_mode,
+        "state": current_user.state,
+        "district": current_user.district,
+        "town": current_user.town,
+        "pin_code": current_user.pin_code,
+        "search_radius_km": current_user.search_radius_km
+    }
+
+
+# Update the currently logged-in user's profile/location
+@router.patch("/me")
+def update_my_profile(
+    data: ProfileUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    updates = data.model_dump(exclude_unset=True)
+
+    for field, value in updates.items():
+        setattr(current_user, field, value)
+
+    db.commit()
+    db.refresh(current_user)
+
+    return {
+        "message": "Profile updated successfully",
+        "id": current_user.id,
+        "state": current_user.state,
+        "district": current_user.district,
+        "town": current_user.town,
+        "pin_code": current_user.pin_code,
+        "search_radius_km": current_user.search_radius_km
     }
