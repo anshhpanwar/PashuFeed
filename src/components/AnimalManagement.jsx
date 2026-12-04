@@ -202,19 +202,23 @@ function AnimalManagement({ animals, onSaveAnimal, onSelectForPlanning }) {
   const selectedAnimal = animals.find((animal) => animal.recordId === selectedId)
 
   if (screen === 'form') {
-    return (
-      <AnimalForm
-        key={selectedAnimal?.recordId ?? 'new-animal'}
-        animal={selectedAnimal}
-        onCancel={() => setScreen(selectedAnimal ? 'profile' : 'list')}
-        onSave={(details) => {
-          const saved = onSaveAnimal(details)
+  return (
+    <AnimalForm
+      key={selectedAnimal?.recordId ?? 'new-animal'}
+      animal={selectedAnimal}
+      onCancel={() => setScreen(selectedAnimal ? 'profile' : 'list')}
+      onSave={async (details) => {
+        try {
+          const saved = await onSaveAnimal(details)
           setSelectedId(saved.recordId)
           setScreen(selectedAnimal ? 'profile' : 'list')
-        }}
-      />
-    )
-  }
+        } catch (error) {
+          alert(error.message)
+        }
+      }}
+    />
+  )
+}
 
   if (screen === 'profile' && selectedAnimal) {
     return (

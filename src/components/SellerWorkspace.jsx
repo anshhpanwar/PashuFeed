@@ -7,7 +7,7 @@ import CommerceWorkspace from './CommerceWorkspace'
 import HerdPlanningWorkspace from './HerdPlanningWorkspace'
 import { useTranslation } from '../i18n'
 
-function SellerWorkspace({ activeNav, setActiveNav, animals, selectedAnimalId, setSelectedAnimalId, plans, onSaveAnimal, onSavePlan }) {
+function SellerWorkspace({ activeNav, setActiveNav, animals, ingredients = [], selectedAnimalId, setSelectedAnimalId, plans, onSaveAnimal, onSavePlan }) {
   const { t } = useTranslation()
   const navigate = (section) => setActiveNav(section)
 
@@ -55,6 +55,7 @@ function SellerWorkspace({ activeNav, setActiveNav, animals, selectedAnimalId, s
         activeNav={activeNav}
         mode="Selling"
         animals={animals}
+        ingredients={ingredients}
         selectedAnimalId={selectedAnimalId}
         setSelectedAnimalId={setSelectedAnimalId}
         plans={plans}

@@ -6,6 +6,7 @@ function HerdPlanningWorkspace({
   activeNav,
   mode,
   animals,
+  ingredients = [],
   selectedAnimalId,
   setSelectedAnimalId,
   plans,
@@ -17,6 +18,7 @@ function HerdPlanningWorkspace({
     return (
       <AnimalManagement
         animals={animals}
+        
         onSaveAnimal={onSaveAnimal}
         onSelectForPlanning={(animal) => {
           setSelectedAnimalId(animal.recordId)
@@ -32,6 +34,7 @@ function HerdPlanningWorkspace({
         activeNav={activeNav}
         mode={mode}
         animals={animals}
+        ingredients={ingredients}
         selectedAnimalId={selectedAnimalId}
         setSelectedAnimalId={setSelectedAnimalId}
         plans={plans}

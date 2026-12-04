@@ -1,6 +1,7 @@
 import bajraImage from '../assets/bajra.jpeg'
 import mothBeanImage from '../assets/moth-bean.jpeg'
 import wheatStrawImage from '../assets/wheat-straw.jpeg'
+import { demoListings } from './data/demoListings'
 
 export const demoListings = [
   {

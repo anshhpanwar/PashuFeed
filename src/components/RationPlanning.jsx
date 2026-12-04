@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { demoListings } from '../data/demoListings'
+
 import { DemoDataNotice, PageHeading } from './seller/WorkspacePrimitives'
 import { useTranslation } from '../i18n'
 import rationPhoto from '../assets/ration-feed-handful.jpeg'
 
-const ingredientById = Object.fromEntries(demoListings.map((item) => [item.id, item]))
+
 const nutrientNames = ['Crude protein', 'Fibre', 'Fat', 'Calcium', 'Phosphorus']
 
 const questions = [
@@ -80,7 +80,7 @@ function initialResponses(animal) {
     milkYieldLPerDay: animal.milkYieldLPerDay ?? '',
     lactationStage: animal.lactationStage === 'Dry' ? 'Dry' : 'Milking',
     animalCount: '1',
-    ingredientIds: demoListings.map((item) => item.id),
+    ingredientIds: [],
     equipment: 'Scale and mixing trough',
     dailyBudget: '150',
     constraints: 'Use available ingredients first',
@@ -162,7 +162,7 @@ function AnimalChoice({ animals, selectedAnimalId, onSelect, onContinue, onAddAn
   )
 }
 
-function RationQuestion({ index, response, onResponse, onBack, onNext, onExit }) {
+function RationQuestion({ index, response, onResponse, onBack, onNext, onExit, ingredients = [] }) {
   const { t } = useTranslation()
   const question = questions[index]
   const field = question.field ?? fieldForQuestion(index)
@@ -214,10 +214,14 @@ function RationQuestion({ index, response, onResponse, onBack, onNext, onExit })
         )}
         {question.type === 'ingredients' && (
           <div className="ration-ingredient-options">
-            {demoListings.map((ingredient) => {
+            {ingredients.map((ingredient) => {
               const checked = response.ingredientIds.includes(ingredient.id)
+
               return (
-                <label className={checked ? 'ration-ingredient-option selected' : 'ration-ingredient-option'} key={ingredient.id}>
+                <label
+                  className={checked ? 'ration-ingredient-option selected' : 'ration-ingredient-option'}
+                  key={ingredient.id}
+                >
                   <input
                     type="checkbox"
                     checked={checked}
@@ -225,11 +229,12 @@ function RationQuestion({ index, response, onResponse, onBack, onNext, onExit })
                       const next = checked
                         ? response.ingredientIds.filter((id) => id !== ingredient.id)
                         : [...response.ingredientIds, ingredient.id]
+
                       onResponse('ingredientIds', next)
                     }}
                   />
                   <span>{t(ingredient.name)}</span>
-                  <small>{ingredient.price} · {t('demo listing')}</small>
+                  <small>{ingredient.price} · {ingredient.availability}</small>
                 </label>
               )
             })}
@@ -330,19 +335,20 @@ function AnimalSummary({ animal, responses }) {
   )
 }
 
-function ingredientPricePerKg(id) {
-  const price = ingredientById[id]?.price ?? ''
+function ingredientPricePerKg(id, ingredients) {
+  const ingredient = ingredients.find((item) => item.id === id)
+  const price = ingredient?.price ?? ''
   const amount = Number(price.replace(/[^\d.]/g, ''))
   return Number.isFinite(amount) && amount >= 0 ? amount : null
 }
 
-function IngredientMix({ ingredientIds, quantities, onQuantityChange, editable }) {
+function IngredientMix({ ingredientIds, quantities, onQuantityChange, editable, ingredients = [] }) {
   const { t } = useTranslation()
   const rows = ingredientIds.map((id) => ({
     id,
-    ingredient: ingredientById[id],
+    ingredient: ingredients.find((item) => item.id === id),
     quantity: quantities[id] ?? '',
-    price: ingredientPricePerKg(id),
+    price: ingredientPricePerKg(id, ingredients),
   })).filter((row) => row.ingredient)
   const amounts = rows.map((row) => Number(row.quantity))
   const allEntered = rows.length > 0 && rows.every((row) => row.quantity !== '' && Number.isFinite(Number(row.quantity)) && Number(row.quantity) >= 0 && row.price !== null)
@@ -411,6 +417,7 @@ function PlanPreview({
   animal,
   responses,
   quantities,
+  ingredients = [],
   onQuantityChange,
   onSave,
   onEdit,
@@ -449,14 +456,22 @@ function PlanPreview({
       <ReferenceNutritionPanel />
       {!saved && <DryMatterCalculator />}
       <section className="ration-availability">
-        <h2>{t('Local availability examples')}</h2>
-        <p>{t('Demo marketplace listings only; availability and prices are not live.')}</p>
-        {demoListings.filter((item) => (ingredientIds ?? []).includes(item.id)).map((item) => (
-          <div className="ration-availability-row" key={item.id}>
-            <div><strong>{t(item.name)} · {t(item.seller)}</strong><span>{t(item.location)} · {item.price}</span></div>
-            <button type="button" className="secondary-button" onClick={onBrowse}>{t('View listing')}</button>
-          </div>
-        ))}
+        <h2>{t('Ingredient availability')}</h2>
+        <p>{t('Availability and prices are based on the connected backend inventory.')}</p>
+
+        {ingredients
+          .filter((item) => (ingredientIds ?? []).includes(item.id))
+          .map((item) => (
+            <div className="ration-availability-row" key={item.id}>
+              <div>
+                <strong>{t(item.name)} · {t(item.seller ?? 'Seller')}</strong>
+                <span>{t(item.location ?? 'Location')} · {item.price}</span>
+              </div>
+              <button type="button" className="secondary-button" onClick={onBrowse}>
+                {t('View listing')}
+              </button>
+            </div>
+          ))}
       </section>
       <div className="ration-unavailable-notice ration-considerations">
         <strong>{t('Important feeding considerations')}</strong>
@@ -474,7 +489,7 @@ function PlanPreview({
   )
 }
 
-function SavedPlanPreview({ plan, onClose, onNewPlan, onBrowse }) {
+function SavedPlanPreview({ plan, onClose, onNewPlan, onBrowse, ingredients = [] }) {
   const { t } = useTranslation()
   const ingredientIds = plan.ingredientIds ?? []
   return (
@@ -487,7 +502,12 @@ function SavedPlanPreview({ plan, onClose, onNewPlan, onBrowse }) {
         <button type="button" className="secondary-button" onClick={onClose}>{t('Back to plans')}</button>
       </PageHeading>
       <AnimalSummary animal={plan.animal} responses={plan.responses} />
-      <IngredientMix ingredientIds={ingredientIds} quantities={plan.quantities ?? {}} editable={false} />
+      <IngredientMix
+        ingredientIds={ingredientIds}
+        quantities={plan.quantities ?? {}}
+        editable={false}
+        ingredients={ingredients}
+      />
       <ReferenceNutritionPanel />
       <div className="ration-unavailable-notice">
         <strong>{t('Draft only — no ration was calculated')}</strong>
@@ -540,7 +560,7 @@ function RationPlanList({ plans, onOpen, onNewPlan }) {
   )
 }
 
-function RationPlanning({ activeNav, mode, animals, selectedAnimalId, setSelectedAnimalId, plans, onSavePlan, onNavigate }) {
+function RationPlanning({ activeNav, mode, animals, ingredients = [], selectedAnimalId, setSelectedAnimalId, plans, onSavePlan, onNavigate }) {
   const [assistantScreen, setAssistantScreen] = useState('intro')
   const [responses, setResponses] = useState({})
   const [questionIndex, setQuestionIndex] = useState(0)
@@ -568,6 +588,7 @@ function RationPlanning({ activeNav, mode, animals, selectedAnimalId, setSelecte
       return (
         <SavedPlanPreview
           plan={savedPlan}
+          ingredients={ingredients}
           onClose={() => setAssistantScreen('plans')}
           onNewPlan={newPlan}
           onBrowse={browseIngredients}
@@ -587,6 +608,7 @@ function RationPlanning({ activeNav, mode, animals, selectedAnimalId, setSelecte
     return (
       <RationQuestion
         index={questionIndex}
+        ingredients={ingredients}
         response={responses}
         onResponse={(field, value) => setResponses((current) => ({ ...current, [field]: value }))}
         onBack={() => {
@@ -622,6 +644,7 @@ function RationPlanning({ activeNav, mode, animals, selectedAnimalId, setSelecte
     return (
       <PlanPreview
         animal={selectedAnimal}
+        ingredients={ingredients}
         responses={responses}
         quantities={quantities}
         onQuantityChange={(id, value) => setQuantities((current) => ({ ...current, [id]: value }))}
