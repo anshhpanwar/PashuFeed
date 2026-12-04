@@ -1,0 +1,829 @@
+.herd-panel,
+.ration-availability {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.herd-panel {
+  padding: 20px;
+}
+
+.herd-panel h2,
+.ration-availability h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.herd-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: var(--wash);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.herd-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.herd-actions .primary-button,
+.herd-actions .secondary-button {
+  min-height: 44px;
+}
+
+.herd-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.animal-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.animal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.animal-card-photo,
+.animal-card-placeholder {
+  width: 100%;
+  height: 190px;
+  border-radius: 11px;
+  object-fit: cover;
+  background: var(--wash);
+}
+
+.animal-card-placeholder,
+.animal-profile-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.animal-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.animal-card-heading h2 {
+  font-size: 20px;
+}
+
+.animal-card-heading p,
+.animal-profile-title p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.animal-card-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.animal-card-stats div,
+.animal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.animal-card-stats span,
+.animal-detail span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.animal-card-stats strong,
+.animal-detail strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.animal-card > .herd-actions {
+  margin-top: auto;
+}
+
+.animal-card .herd-actions button {
+  flex: 1 1 auto;
+}
+
+.animal-profile {
+  margin-top: 20px;
+}
+
+.animal-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.animal-profile-photo,
+.animal-profile-placeholder {
+  width: 148px;
+  height: 124px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--wash);
+}
+
+.animal-profile-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.animal-profile-title h2 {
+  font-size: 24px;
+}
+
+.animal-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.animal-notes {
+  padding: 18px 0;
+}
+
+.animal-notes h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.animal-notes p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.animal-profile .herd-actions {
+  padding-top: 4px;
+}
+
+.herd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  background: var(--wash);
+}
+
+.herd-empty p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.herd-form-note {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.animal-form {
+  margin-top: 20px;
+}
+
+.herd-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.herd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.herd-field input,
+.herd-field select,
+.herd-field textarea,
+.ration-number-input input,
+.ration-quantity-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.herd-field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.herd-field input:focus,
+.herd-field select:focus,
+.herd-field textarea:focus,
+.ration-number-input input:focus,
+.ration-quantity-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.herd-field-wide {
+  grid-column: 1 / -1;
+}
+
+.animal-form > .herd-actions {
+  margin-top: 20px;
+}
+
+.ration-intro {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+  gap: 26px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.ration-intro > img {
+  width: 100%;
+  min-height: 260px;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.ration-intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ration-intro-copy h2 {
+  max-width: 540px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.ration-intro-copy p,
+.ration-unavailable-notice p,
+.ration-muted-copy,
+.ration-footnote,
+.ration-availability > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ration-safety-note,
+.ration-unavailable-notice {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--wash);
+}
+
+.ration-safety-note {
+  margin-top: 16px;
+}
+
+.ration-safety-note strong,
+.ration-unavailable-notice strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.ration-safety-note p {
+  max-width: 850px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ration-animal-choice {
+  margin-top: 20px;
+}
+
+.ration-choice-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ration-animal-option,
+.ration-ingredient-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.ration-animal-option.selected,
+.ration-ingredient-option.selected {
+  border-color: var(--accent);
+  background: var(--wash);
+}
+
+.ration-animal-option input,
+.ration-ingredient-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--sidebar);
+}
+
+.ration-animal-option > span,
+.ration-ingredient-option > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ration-animal-option strong,
+.ration-ingredient-option > span {
+  font-size: 14px;
+}
+
+.ration-animal-option small,
+.ration-ingredient-option small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ration-question-card {
+  margin-top: 20px;
+  padding: 16px;
+}
+
+.ration-question-count {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--wash);
+  color: var(--text);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.ration-question-prompt {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 11px;
+  background: var(--wash);
+}
+
+.ration-question-prompt span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 12px;
+}
+
+.ration-question-prompt h2 {
+  font-size: 17px;
+  line-height: 25px;
+}
+
+.ration-question-help {
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ration-answer-options,
+.ration-ingredient-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ration-answer-options button {
+  min-height: 42px;
+}
+
+.ration-number-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 340px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ration-number-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ration-number-input span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ration-ingredient-options {
+  flex-direction: column;
+}
+
+.ration-ingredient-option {
+  justify-content: flex-start;
+  max-width: 520px;
+}
+
+.ration-ingredient-option small {
+  margin-left: auto;
+}
+
+.ration-question-actions {
+  margin-top: 18px;
+}
+
+.ration-question-actions .primary-button {
+  margin-left: auto;
+}
+
+.ration-animal-summary,
+.ration-mix-panel,
+.ration-nutrition-panel,
+.ration-dm-panel {
+  margin-top: 16px;
+}
+
+.ration-animal-summary h2,
+.ration-nutrition-panel h2,
+.ration-dm-panel h2,
+.ration-mix-panel h2 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ration-animal-summary dl {
+  margin: 0;
+}
+
+.ration-animal-summary dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ration-animal-summary dl > div:last-child {
+  border-bottom: 0;
+}
+
+.ration-animal-summary dt {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ration-animal-summary dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ration-animal-summary .herd-tag {
+  margin-top: 4px;
+}
+
+.ration-unavailable-notice {
+  margin-top: 16px;
+}
+
+.ration-mix-panel h2 {
+  margin-bottom: 12px;
+}
+
+.ration-mix-list {
+  margin-top: 16px;
+}
+
+.ration-mix-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ration-mix-row:last-child {
+  border-bottom: 0;
+}
+
+.ration-mix-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ration-mix-row-heading strong {
+  font-size: 13px;
+}
+
+.ration-mix-row-heading span,
+.ration-mix-row-controls small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.ration-mix-row-controls {
+  display: grid;
+  grid-template-columns: minmax(100px, 170px) minmax(90px, 1fr) minmax(170px, 220px);
+  align-items: center;
+  gap: 12px;
+}
+
+.ration-quantity-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ration-quantity-field input {
+  min-height: 38px;
+  padding: 7px 9px;
+}
+
+.ration-saved-quantity {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ration-share-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--wash);
+}
+
+.ration-share-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.ration-mix-row-controls small {
+  text-align: right;
+}
+
+.ration-cost-estimate,
+.ration-dm-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 9px;
+  background: var(--wash);
+}
+
+.ration-cost-estimate span,
+.ration-dm-result span {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.ration-cost-estimate strong,
+.ration-dm-result strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.ration-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.ration-nutrient-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+  margin: 8px 0 0;
+}
+
+.ration-nutrient-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ration-nutrient-list dt,
+.ration-nutrient-list dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.ration-nutrient-list dt {
+  color: var(--text);
+}
+
+.ration-nutrient-list dd {
+  color: var(--muted);
+}
+
+.ration-dm-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.ration-availability {
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.ration-availability > p {
+  margin: 4px 0 8px;
+}
+
+.ration-availability-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.ration-availability-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ration-availability-row strong {
+  font-size: 13px;
+}
+
+.ration-availability-row span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ration-considerations {
+  margin-bottom: 16px;
+}
+
+.ration-preview-actions {
+  margin: 16px 0;
+}
+
+.ration-plan-list {
+  margin: 20px 0 16px;
+}
+
+.ration-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ration-plan-row h2 {
+  margin-top: 8px;
+}
+
+.ration-plan-row p,
+.ration-plan-row small {
+  display: block;
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.ration-plan-row small {
+  font-size: 11px;
+}
+
+@media (max-width: 780px) {
+  .animal-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ration-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .ration-intro > img {
+    min-height: 220px;
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 560px) {
+  .herd-panel {
+    padding: 15px;
+  }
+
+  .herd-form-grid,
+  .animal-details-grid,
+  .ration-dm-fields,
+  .ration-nutrient-list {
+    grid-template-columns: 1fr;
+  }
+
+  .animal-profile-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .animal-profile-photo,
+  .animal-profile-placeholder {
+    width: 100%;
+    height: 190px;
+  }
+
+  .animal-card-heading {
+    flex-direction: column;
+  }
+
+  .animal-card .herd-actions button {
+    flex: 1 1 100%;
+  }
+
+  .ration-mix-row-heading,
+  .ration-plan-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ration-mix-row-controls {
+    grid-template-columns: minmax(100px, 1fr) minmax(90px, 1fr);
+    gap: 8px;
+  }
+
+  .ration-mix-row-controls small {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .ration-cost-estimate,
+  .ration-dm-result,
+  .ration-availability-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ration-question-actions .primary-button {
+    margin-left: 0;
+  }
+
+  .herd-actions button {
+    flex: 1 1 auto;
+  }
+}
