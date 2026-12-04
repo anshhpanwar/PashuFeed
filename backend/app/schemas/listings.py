@@ -44,6 +44,11 @@ class ListingResponse(BaseModel):
     id: int
     seller_id: int
     ingredient_id: int
+
+    # Additional display fields for the frontend
+    ingredient_name: str
+    seller_name: str
+
     quantity_kg: Decimal
     price_per_kg: Decimal
     minimum_order_kg: Optional[Decimal]
