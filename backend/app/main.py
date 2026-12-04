@@ -1,12 +1,17 @@
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import Base, engine
 from app import models
 
 from app.routers.ingredients import router as ingredients_router
 from app.routers.auth import router as auth_router
+from app.routers.listings import router as listings_router
+from app.routers.saved import router as saved_router
+from app.routers.enquiries import router as enquiries_router
+from app.routers.orders import router as orders_router
 
-from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title="PashuFeed API",
@@ -31,9 +36,14 @@ def health_check():
         "status": "healthy"
     }
 
-app.include_router(ingredients_router)
 
+app.include_router(ingredients_router)
 app.include_router(auth_router)
+app.include_router(listings_router)
+app.include_router(saved_router)
+app.include_router(enquiries_router)
+app.include_router(orders_router)
+
 
 app.add_middleware(
     CORSMiddleware,
