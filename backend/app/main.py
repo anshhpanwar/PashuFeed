@@ -6,6 +6,7 @@ from app.database import Base, engine
 from app import models
 
 from app.routers.ingredients import router as ingredients_router
+from app.routers.animals import router as animals_router
 from app.routers.auth import router as auth_router
 from app.routers.listings import router as listings_router
 from app.routers.saved import router as saved_router
@@ -38,6 +39,7 @@ def health_check():
 
 
 app.include_router(ingredients_router)
+app.include_router(animals_router)
 app.include_router(auth_router)
 app.include_router(listings_router)
 app.include_router(saved_router)
@@ -55,3 +57,4 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+

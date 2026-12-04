@@ -207,10 +207,14 @@ function AnimalManagement({ animals, onSaveAnimal, onSelectForPlanning }) {
         key={selectedAnimal?.recordId ?? 'new-animal'}
         animal={selectedAnimal}
         onCancel={() => setScreen(selectedAnimal ? 'profile' : 'list')}
-        onSave={(details) => {
-          const saved = onSaveAnimal(details)
-          setSelectedId(saved.recordId)
-          setScreen(selectedAnimal ? 'profile' : 'list')
+        onSave={async (details) => {
+          try {
+            const saved = await onSaveAnimal(details)
+            setSelectedId(saved.recordId)
+            setScreen(selectedAnimal ? 'profile' : 'list')
+          } catch (error) {
+            window.alert(error.message || 'Could not save animal')
+          }
         }}
       />
     )

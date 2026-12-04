@@ -6,7 +6,7 @@ import Sidebar from './components/Sidebar'
 import OnboardingFlow from './components/OnboardingFlow'
 import SellerWorkspace from './components/SellerWorkspace'
 import BuyerWorkspace from './components/buyer/BuyerWorkspace'
-import { initialDemoAnimals, initialDemoRationPlans } from './data/demoAnimals'
+import { initialDemoRationPlans } from './data/demoAnimals'
 import { LanguageProvider } from './i18n'
 
 const API_BASE_URL = 'http://127.0.0.1:8000'
@@ -33,7 +33,7 @@ function App() {
   const [notice, setNotice] = useState('')
 
   // Existing demo workspace data is preserved for now.
-  const [animals, setAnimals] = useState(initialDemoAnimals)
+  const [animals, setAnimals] = useState([])
   const [selectedAnimalId, setSelectedAnimalId] = useState('')
   const [rationPlans, setRationPlans] = useState(initialDemoRationPlans)
 
@@ -92,6 +92,31 @@ function App() {
     }
   }, [])
 
+  useEffect(() => {
+    if (view !== 'dashboard') return
+
+    let cancelled = false
+
+    const loadAnimals = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/animals/`)
+        if (!response.ok) throw new Error('Could not load animals')
+
+        const data = await response.json()
+        if (!cancelled) setAnimals(data)
+      } catch (error) {
+        console.error('Animal loading failed:', error)
+        if (!cancelled) setNotice('Could not load animals from the server')
+      }
+    }
+
+    loadAnimals()
+
+    return () => {
+      cancelled = true
+    }
+  }, [view])
+
   const handleLoginSuccess = async () => {
     const token = localStorage.getItem('pashufeed_token')
 
@@ -129,16 +154,29 @@ function App() {
     setView('onboarding')
   }
 
-  const saveAnimal = (details) => {
-    const savedAnimal = {
-      ...details,
-      recordId: details.recordId ?? `animal-${Date.now()}`,
+  const saveAnimal = async (details) => {
+    const isUpdate = details.recordId != null
+    const url = isUpdate
+      ? `${API_BASE_URL}/api/animals/${details.recordId}`
+      : `${API_BASE_URL}/api/animals/`
+
+    const response = await fetch(url, {
+      method: isUpdate ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(details),
+    })
+
+    if (!response.ok) {
+      const message = await response.text()
+      throw new Error(message || 'Could not save animal')
     }
 
+    const savedAnimal = await response.json()
+
     setAnimals((current) =>
-      details.recordId
+      isUpdate
         ? current.map((animal) =>
-            animal.recordId === details.recordId ? savedAnimal : animal
+            animal.recordId === savedAnimal.recordId ? savedAnimal : animal
           )
         : [...current, savedAnimal]
     )
